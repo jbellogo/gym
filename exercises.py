@@ -79,6 +79,9 @@ class ExerciseVolume(BaseModel):
     sets: int = 3
     weight: int 
 
+    def getTotal(self):
+        return self.reps * self.sets * self.weight
+
 
 ## A basic workout is a set of exercises each with volume (reps, weight)
 class Workout(BaseModel):
