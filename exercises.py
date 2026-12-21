@@ -1,7 +1,7 @@
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from enum import Enum
-
+import datetime
 
  # Full body
  # @TODO: how do we integrate these? same class as Isolated exercises? 
@@ -35,6 +35,7 @@ class ExerciseEnum(Enum):
     '''
     # Push
     CHEST_DUMBELL_PRESS = Exercise(name="chest_press", group=MuscleGroup.PUSH)
+    INCLINE_CHEST_DUMBELL_PRESS = Exercise(name="incline_chest_press", group=MuscleGroup.PUSH)
     OVERHAND_DUMBELL_PRESS = Exercise(name="oh_press", group=MuscleGroup.PUSH)
     PUSHUPS = Exercise(name="pushups", group=MuscleGroup.PUSH)
     DUMBELL_LATERAL_RAISES = Exercise(name="dumbell_lateral_raises", group=MuscleGroup.PUSH)
@@ -75,16 +76,15 @@ class ExerciseEnum(Enum):
 
 class ExerciseVolume(BaseModel):
     reps: int 
+    sets: int = 3
     weight: int 
 
 
 ## A basic workout is a set of exercises each with volume (reps, weight)
 class Workout(BaseModel):
+    date: datetime.date = Field(default_factory=datetime.date.today)
     mapping: dict[ExerciseEnum, ExerciseVolume]
 
     def list_exercises(self) -> list[ExerciseEnum]:
         return list(self.mapping.keys())
-
-    def __repr__(self):
-        return self.mapping
 
